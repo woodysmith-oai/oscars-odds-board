@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oscar Odds Board 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">2026 Oscar Markets</p>
+        <h1>Odds Board</h1>
+      </div>
+      <div class="meta">
+        <p id="dataTimestamp">Loading data...</p>
+        <p id="dataCoverage"></p>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="controls">
+        <label>Odds source</label>
+        <div id="sourceSwitch" class="source-switch" aria-label="Odds source">
+          <button type="button" data-source="kalshi" class="source-btn is-active">Kalshi</button>
+          <button type="button" data-source="polymarket" class="source-btn">Polymarket</button>
+          <button type="button" data-source="combined" class="source-btn">Combined</button>
+        </div>
+        <label for="searchInput">Filter markets</label>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search categories or nominees"
+          autocomplete="off"
+        />
+        <p class="legend">
+          <span class="legend-chip">Odds lines = nominee YES price</span>
+          <span class="legend-chip">Vertical markers = precursor awards</span>
+        </p>
+        <div id="categoryNav" class="category-nav" aria-label="Category quick jump"></div>
+      </section>
+
+      <section id="marketGrid" class="market-grid" aria-live="polite"></section>
+    </main>
+
+    <template id="categoryTemplate">
+      <article class="category-card">
+        <div class="category-head">
+          <div>
+            <h2 class="category-name"></h2>
+            <p class="category-sub"></p>
+          </div>
+          <div class="category-stats"></div>
+        </div>
+
+        <div class="award-pill-row"></div>
+        <div class="chart-wrap"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nominee / Market</th>
+                <th>YES</th>
+                <th>NO</th>
+                <th>Last</th>
+                <th>24h Vol</th>
+                <th>Volume</th>
+                <th>Spark</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
